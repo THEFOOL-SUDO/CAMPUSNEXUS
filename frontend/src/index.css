@@ -1,0 +1,215 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-canvas: #f7f8f6;
+  --bg-surface: #ffffff;
+  --bg-secondary: #f0f3ef;
+  --bg-elevated: #ffffff;
+  --text-primary: #17231d;
+  --text-secondary: #68756c;
+  --accent-primary: #145c3b;
+  --accent-emerald: #1c9564;
+  --border-subtle: #e3e9e3;
+}
+
+.dark {
+  --bg-canvas: #101713;
+  --bg-surface: #17211b;
+  --bg-secondary: #1e2b23;
+  --bg-elevated: #1e2b23;
+  --text-primary: #f0f5f1;
+  --text-secondary: #a0b0a5;
+  --accent-primary: #45b982;
+  --accent-emerald: #45b982;
+  --border-subtle: #2a3a30;
+}
+
+.nexus-canvas {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+}
+
+.nexus-surface {
+  background-color: var(--bg-surface);
+  border-color: var(--border-subtle);
+  color: var(--text-primary);
+}
+
+.nexus-secondary {
+  background-color: var(--bg-secondary);
+  border-color: var(--border-subtle);
+}
+
+.nexus-hatched-bar {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 255, 255, 0.22),
+    rgba(255, 255, 255, 0.22) 4px,
+    transparent 4px,
+    transparent 8px
+  );
+}
+
+html.dark body {
+  background-color: #101713;
+  color: #f0f5f1;
+}
+
+/* Global Dark-Mode Adaptive Surfaces for Legacy Hex Utility Classes across All 16 Console Routes */
+html.dark .bg-white,
+html.dark .bg-white\/95,
+html.dark .bg-white\/92,
+html.dark .bg-white\/90,
+html.dark .bg-white\/88 {
+  background-color: #17211b;
+}
+html.dark .bg-\[\#F8FAF8\],
+html.dark .bg-\[\#F6F9F6\],
+html.dark .bg-\[\#F7F8F6\],
+html.dark .bg-\[\#FAFBF9\],
+html.dark .bg-\[\#F3F6F4\],
+html.dark .bg-\[\#EFF3F0\] {
+  background-color: #101713;
+}
+html.dark .bg-\[\#F0F3EF\],
+html.dark .bg-\[\#E9F5EF\],
+html.dark .bg-\[\#E8F5EF\],
+html.dark .bg-\[\#EFF3F1\] {
+  background-color: #1e2b23;
+}
+html.dark .bg-\[\#EFF6FF\] {
+  background-color: #16293d;
+  border-color: #254566;
+}
+html.dark .bg-\[\#FEF7E8\] {
+  background-color: #2f2514;
+  border-color: #54401d;
+}
+html.dark .bg-\[\#FEF0F0\] {
+  background-color: #34191b;
+  border-color: #5e292c;
+}
+html.dark .border-\[\#DCE4DE\],
+html.dark .border-\[\#EFF3F0\],
+html.dark .border-\[\#E3E9E3\],
+html.dark .border-\[\#DCE3DF\],
+html.dark .border-\[\#BFE3D2\] {
+  border-color: #2a3a30;
+}
+html.dark .text-\[\#17211C\],
+html.dark .text-\[\#17231D\],
+html.dark .text-\[\#0F1E1A\],
+html.dark .text-\[\#3D4F49\],
+html.dark .text-\[\#42524B\],
+html.dark .text-\[\#455751\] {
+  color: #f0f5f1;
+}
+html.dark .text-\[\#586962\],
+html.dark .text-\[\#5B6D67\],
+html.dark .text-\[\#68756C\],
+html.dark .text-\[\#6E807A\] {
+  color: #a0b0a5;
+}
+html.dark .text-\[\#0F5132\]:not(.bg-\[\#C8F169\] *):not(.bg-\[\#C8F169\]),
+html.dark .text-\[\#167A55\] {
+  color: #45b982;
+}
+html.dark .text-\[\#2563EB\] {
+  color: #60a5fa;
+}
+html.dark .text-\[\#B47814\] {
+  color: #f5b942;
+}
+html.dark .text-\[\#C53838\] {
+  color: #f87171;
+}
+html.dark .bg-\[\#0F5132\] {
+  background-color: #145c3b;
+}
+html.dark input,
+html.dark select,
+html.dark textarea {
+  background-color: #101713;
+  border-color: #2a3a30;
+  color: #f0f5f1;
+}
+
+@keyframes nexus-shimmer-sweep {
+  0% {
+    transform: translateX(-140%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(240%) skewX(-18deg);
+  }
+}
+
+.nexus-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.28),
+    transparent
+  );
+  transform: translateX(-140%) skewX(-18deg);
+  pointer-events: none;
+}
+
+.nexus-shimmer:hover::after {
+  animation: nexus-shimmer-sweep 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nexus-shimmer:hover::after {
+    animation: none;
+    display: none;
+  }
+}
+
+@layer base {
+  body {
+    font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: #F8FAF8;
+    color: #17211C;
+  }
+
+  :focus-visible {
+    outline: 2px solid #16865B;
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes fadeInSlide {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-page-enter {
+  animation: fadeInSlide 0.2s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
